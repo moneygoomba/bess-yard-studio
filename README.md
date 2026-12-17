@@ -1,6 +1,6 @@
 # Gridyard: BESS Yard Studio
 
-**[Open the public demo](https://moneygoomba.github.io/bess-yard-studio/)**
+**[Open the public demo](https://moneygoomba.github.io/bess-yard-studio/)** · [Projects](https://moneygoomba.github.io/bess-yard-studio/projects.html) · [Grid frequency study](https://moneygoomba.github.io/bess-yard-studio/frequency-study/)
 
 ![Fictional Samsung SDI battery yard with GE inverter skids and a substation](assets/hero.png)
 

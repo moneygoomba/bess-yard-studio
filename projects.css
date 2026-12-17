@@ -1,0 +1,15 @@
+.intro{padding:36px 0 30px;border-bottom:1px solid var(--stroke)}
+.intro h1{margin:.18em 0 .26em}.intro p:last-child{max-width:535px;color:var(--muted);font-size:19px}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin:24px 0}
+.project{border:1px solid var(--stroke);border-radius:13px;background:var(--surface);padding:20px;display:flex;flex-direction:column;align-items:start}
+.project:first-child{background:linear-gradient(120deg,#234036,#112427);border-color:#456559}
+.project-number{font:12px var(--mono);letter-spacing:.08em;color:var(--lime);text-transform:uppercase}
+.project h2{font-size:26px;margin:15px 0 10px;letter-spacing:-.05em}
+.project p{color:var(--muted);margin-bottom:15px;min-height:48px}
+.project .links{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto}
+.links a{border:1px solid #435f5b;border-radius:7px;padding:6px 10px;font-size:14px}
+.links a.primary{background:var(--lime);color:#12281e;border-color:var(--lime);font-weight:650}
+.links a:hover{outline:1px solid var(--lime)}
+.project-note{margin:20px 0 33px}.study-image{display:block;width:100%;max-width:1040px;margin:16px auto;border-radius:10px}
+.study-main .panel p+p{margin-top:12px}.study-main td,.study-main th{padding:7px 10px;text-align:left}
+.study-main table{border-collapse:collapse;width:100%;margin:12px 0}.study-main tr{border-bottom:1px solid var(--stroke)}
