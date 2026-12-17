@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore a fictional 32 MW battery site in 3D and replay a feeder outage.">
+<title>Gridyard / BESS Yard Studio</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="scenario.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<header class="mast wrap">
+ <a class="wordmark" href="#"><i></i> GRIDYARD<span> / 01</span></a>
+ <nav><a href="#studio">Open studio</a><a href="https://github.com/moneygoomba/bess-yard-studio">Source ↗</a></nav>
+</header>
+<main class="wrap">
+ <section class="hero" aria-labelledby="title">
+  <div class="hero-copy"><div class="tag">Fictional site study <span>•</span> 3D + dispatch replay</div>
+    <h1 id="title">BESS Yard<br>Studio<span>.</span></h1>
+    <p>Walk a 32 MW battery yard. Scrub through a feeder outage and see where the missing power went.</p>
+    <a class="cta" href="#studio">Enter the yard <span>↘</span></a>
+  </div>
+  <div class="hero-note">CONCEPT RENDER / 001</div>
+ </section>
+ <div class="site-stats" aria-label="Site overview">
+   <div><b>96</b><span>Battery containers</span></div><div><b>16</b><span>GE inverter skids</span></div>
+   <div><b>32 MW</b><span>AC nameplate</span></div><div><b>112 MWh</b><span>Battery capacity</span></div>
+ </div>
+ <section id="studio" aria-labelledby="studio-title">
+  <div class="section-title"><div><p class="ear">01 / INTERACTIVE YARD</p><h2 id="studio-title">Walk the one-line.</h2></div>
+  <p class="section-note">The render sets the scene. The model below is interactive: drag to orbit, or select a block to inspect it.</p></div>
+  <div class="controls">
+   <label>Scenario<select id="case"><option value="feeder">Feeder F-02 outage</option><option value="compound">Outage + thermal derate</option><option value="normal">No fault</option></select></label>
+   <label>Dispatch policy<select id="policy"><option value="adaptive">Adaptive allocation</option><option value="fixed">Fixed shares</option></select></label>
+   <button id="jump" type="button">Jump to fault ↘</button>
+  </div>
+  <div class="board">
+    <div class="view">
+     <div class="viewbar"><span><i></i> YARD VIEW / 3D</span><div><button id="left" type="button" aria-label="Orbit left">↶</button><button id="right" type="button" aria-label="Orbit right">↷</button><button id="reset" type="button" aria-label="Reset camera">Reset</button></div></div>
+     <canvas id="yard" aria-label="3D battery yard. Use the block buttons below for keyboard inspection."></canvas>
+     <div class="viewfoot"><span>Drag to orbit · tap to inspect</span><span><b class="ok-dot"></b> Online <b class="warn-dot"></b> Derated <b class="trip-dot"></b> Outage</span></div>
+    </div>
+    <aside class="inspect" aria-labelledby="asset-title">
+       <p class="ear">ASSET INSPECTOR</p><h3 id="asset-title">Block B03</h3><div id="equip" class="note"></div>
+       <div id="status" class="state"></div>
+       <dl id="details"></dl><div class="blocks" id="blocks" aria-label="Select an asset"></div>
+    </aside>
+   </div>
+   <div class="timeline">
+     <div class="time-row"><div><p class="ear">02 / EVENT TIMELINE</p><h3>Minute <output id="minute">24</output></h3></div><button id="play" type="button">▶ Play</button></div>
+     <label class="screenreader" for="seek">Replay minute</label><input id="seek" type="range" min="0" max="143" value="24">
+     <div class="ticks"><span>00 / START</span><span>24 / F-02 OUT</span><span>72 / RETURN</span><span>144 / END</span></div>
+     <p class="event" id="event"></p>
+     <div id="meter" class="meters"></div>
+     <div class="chart-title"><span>MW / WHOLE RUN</span><span class="key"><b>Requested</b> · <b>Delivered</b> · <b>Other policy</b></span></div>
+     <svg id="power" viewBox="0 0 800 154" role="img" aria-label="Requested and delivered power over the full replay"></svg>
+   </div>
+ </section>
+ <section class="method"><div><p class="ear">03 / METHOD</p><h2>One fault. Two outcomes.</h2></div>
+ <p>Fixed shares preserve each block’s original command. Adaptive allocation redistributes the request within available inverter and energy limits. In the feeder-only case that cuts simulated unserved energy from <strong>5.60 to 3.20 MWh</strong>. Neither policy can meet a 28 MW request with only 24 MW remaining. Equipment labels are illustrative and imply no affiliation.</p></section>
+</main>
+<footer class="wrap"><span>GRIDYARD / OFFLINE ENGINEERING STUDY</span><span>Synthetic data. No live controls.</span></footer>
+</body></html>
